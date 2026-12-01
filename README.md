@@ -26,7 +26,7 @@
 
 Most people find it hard to create a professional portfolio. You have to worry about design, hosting, and writing the same information over and over again.
 
-**ShortlistMe** solves this by using AI. You simply upload your existing resume (PDF), and within seconds, the system "reads" it and builds a beautiful, live website for you. You get a unique link (like a unique portfolio URL) that you can send to recruiters or put on your LinkedIn profile.
+**ShortlistMe** solves this by using AI. You simply upload your existing resume (PDF), and within seconds, the system "reads" it and builds a beautiful, live website for you. You get a unique portfolio URL that you can send to recruiters or put on your LinkedIn profile.
 
 **No coding. No design skills. Just your skills, beautifully presented.**
 
@@ -129,6 +129,14 @@ For developers looking to contribute or understand the internals:
 
 Report issues or propose improvements via [GitHub Issues](https://github.com/minianon/ShortlistMe/issues). Please remove personal data from screenshots and sample resumes.
 
-<p align="center">
-  Built with ❤️ for professionals everywhere.
-</p>
+## License
+
+See [LICENSE](LICENSE).
+
+## About the maintainer
+
+I'm [Tushar Bhardwaj](https://minianon.in), known online as Mini Anon. I share developer resources, build products, and mentor developers.
+
+[Portfolio](https://minianon.in) · [LinkedIn](https://www.linkedin.com/in/minianon) · [X](https://x.com/minianondev) · [Medium](https://medium.com/@minianon)
+
+[Learning resources and mentorship](https://topmate.io/tusharbhardwaj) · [GitHub Sponsors](https://github.com/sponsors/minianon) · [Buy me a chai](https://buymeachai.ezee.li/minianon)
