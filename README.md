@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="#shortlistme-in-plain-english">About</a> •
+  <a href="#overview">About</a> •
   <a href="#key-features">Features</a> •
   <a href="#tech-stack">Tech Stack</a> •
   <a href="#getting-started">Getting Started</a> •
@@ -18,11 +18,15 @@
 
 ---
 
+## Overview
+
+[Live application](https://shortlistme.site) · [Video walkthrough](https://www.youtube.com/watch?v=4nCCIvL8SvQ)
+
 **Imagine having a personal website that builds itself.**
 
 Most people find it hard to create a professional portfolio. You have to worry about design, hosting, and writing the same information over and over again.
 
-**ShortlistMe** solves this by using AI. You simply upload your existing resume (PDF), and within seconds, the system "reads" it and builds a beautiful, live website for you. You get a unique link (like `shortlist.me/yourname`) that you can send to recruiters or put on your LinkedIn profile.
+**ShortlistMe** solves this by using AI. You simply upload your existing resume (PDF), and within seconds, the system "reads" it and builds a beautiful, live website for you. You get a unique link (like a unique portfolio URL) that you can send to recruiters or put on your LinkedIn profile.
 
 **No coding. No design skills. Just your skills, beautifully presented.**
 
@@ -57,6 +61,16 @@ Built with a high-performance modern stack for speed and reliability:
 
 ---
 
+## Architecture
+
+```mermaid
+flowchart LR
+  A[Resume PDF] --> B[PDF extraction]
+  B --> C[AI structured extraction]
+  C --> D[(PostgreSQL)]
+  D --> E[Portfolio editor and public page]
+```
+
 ## Project Structure
 ```text
 src/
@@ -79,7 +93,7 @@ src/
 ### Installation
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/TuShArBhArDwA/ShortlistMe.git
+   git clone https://github.com/minianon/ShortlistMe.git
    cd ShortlistMe
    ```
 
@@ -111,12 +125,9 @@ For developers looking to contribute or understand the internals:
 
 ---
 
-## Team Workflow
-- **Agile Process**: Tasks are tracked in a shared board.
-- **Code Standards**: Each feature requires a thorough review before merging.
-- **Focus**: Delivering a premium, "wow-factor" experience for the end-user.
+## Feedback and contributions
 
----
+Report issues or propose improvements via [GitHub Issues](https://github.com/minianon/ShortlistMe/issues). Please remove personal data from screenshots and sample resumes.
 
 <p align="center">
   Built with ❤️ for professionals everywhere.
