@@ -5,7 +5,7 @@
 <h1 align="center">ShortlistMe</h1>
 
 <p align="center">
-  <strong>Transform your resume into a stunning, professional portfolio in seconds.</strong>
+  <strong>Turn your resume into a shareable portfolio with visitor analytics.</strong>
 </p>
 
 <p align="center">
@@ -20,15 +20,9 @@
 
 ## Overview
 
-[Live application](https://shortlistme.site) · [Video walkthrough](https://www.youtube.com/watch?v=4nCCIvL8SvQ)
+[Live application](https://shortlistme.site) · [Video walkthrough](https://www.youtube.com/watch?v=4nCCIvL8SvQ) · [Project overview](https://minianon.in/projects/shortlistme)
 
-**Imagine having a personal website that builds itself.**
-
-Most people find it hard to create a professional portfolio. You have to worry about design, hosting, and writing the same information over and over again.
-
-**ShortlistMe** solves this by using AI. You simply upload your existing resume (PDF), and within seconds, the system "reads" it and builds a beautiful, live website for you. You get a unique portfolio URL that you can send to recruiters or put on your LinkedIn profile.
-
-**No coding. No design skills. Just your skills, beautifully presented.**
+Upload a resume PDF and ShortlistMe generates a customizable portfolio website with a shareable URL, live editing and engagement analytics.
 
 ---
 
