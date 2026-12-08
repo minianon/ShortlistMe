@@ -1007,7 +1007,7 @@ div.theme-mockup-sync {
 
 .introjs-helperLayer {
   background: rgba(255, 255, 255, 0.05) !important;
-  border: 2px dashed var(--primary) !important;
+  border: 2px solid var(--primary) !important;
   border-radius: 12px !important;
   box-shadow: 0 0 0 9999px rgba(0,0,0,0.6) !important;
 }
@@ -1019,8 +1019,8 @@ div.theme-mockup-sync {
   width: 44px !important;
   height: 22px !important;
   padding: 0 !important;
-  background-color: var(--bg-tertiary) !important;
-  border: 1px solid var(--border) !important;
+  background-color: transparent !important;
+  border: none !important;
   border-radius: 6px !important;
   box-sizing: border-box !important;
   display: block !important;
@@ -1038,12 +1038,12 @@ div.theme-mockup-sync {
 }
 
 .introjs-tooltip-header .introjs-skipbutton:hover {
-  background-color: var(--border) !important;
+  background-color: var(--bg-tertiary) !important;
   opacity: 1 !important;
 }
 
 .introjs-tooltip-header .introjs-skipbutton::after {
-  content: "SKIP";
+  content: "Skip";
   position: absolute !important;
   top: 0 !important;
   left: 0 !important;
@@ -1053,11 +1053,9 @@ div.theme-mockup-sync {
   align-items: center !important;
   justify-content: center !important;
   color: var(--text-secondary) !important;
-  font-size: 9px !important;
-  font-weight: 800 !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
   font-family: var(--font-body) !important;
-  letter-spacing: 0.1em !important;
-  text-transform: uppercase !important;
   line-height: 1 !important;
 }
 

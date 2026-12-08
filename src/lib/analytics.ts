@@ -87,8 +87,8 @@ export async function recordVisit(portfolioId: string) {
                 await prisma.notification.create({
                   data: {
                     userId: portfolio.user.id,
-                    title: "High Intent",
-                    message: "A previous visitor just returned to your portfolio for another look!",
+                    title: "Returning visitor",
+                    message: "Someone who visited before returned to your page.",
                     type: "engagement",
                     icon: "Star",
                   }
@@ -109,8 +109,8 @@ export async function recordVisit(portfolioId: string) {
             await prisma.notification.create({
               data: {
                 userId: portfolio.user.id,
-                title: "New Portfolio View",
-                message: `Someone just viewed your ${portfolio.slug} portfolio.`,
+                title: "New view",
+                message: "Someone opened your page.",
                 type: "view",
                 icon: "Globe",
               }
@@ -137,8 +137,8 @@ export async function recordVisit(portfolioId: string) {
               await prisma.notification.create({
                 data: {
                   userId: portfolio.user.id,
-                  title: `Milestone Achievement: ${totalViews} Views`,
-                  message: `Congratulations! Your portfolio has officially reached ${totalViews} total views. Your career engine is heating up!`,
+                  title: `${totalViews} views`,
+                  message: `Your page has had ${totalViews} views in total.`,
                   type: milestoneType,
                   icon: "Trophy",
                 }

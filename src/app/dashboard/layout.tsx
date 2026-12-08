@@ -4,8 +4,9 @@ import Sidebar from "@/components/Sidebar";
 import ThemeToggle from "@/components/ThemeToggle";
 import dynamic from "next/dynamic";
 const OnboardingGuide = dynamic(() => import("@/components/OnboardingGuide"), { ssr: false });
-import { useUser } from "@clerk/nextjs";
-import { Bell, CheckCircle2, Globe, MousePointer2, TrendingUp, Zap, Trophy, Star, Loader2 } from "lucide-react";
+import { useClerk } from "@clerk/nextjs";
+import Link from "next/link";
+import { Bell, CheckCircle2, Globe, MousePointer2, TrendingUp, Zap, Trophy, Star, Loader2, LogOut } from "lucide-react";
 import { useState, useRef, useEffect, useCallback, Suspense } from "react";
 
 interface Notification {
@@ -24,7 +25,7 @@ export default function DashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const { user } = useUser();
+  const { signOut } = useClerk();
   const [showNotifications, setShowNotifications] = useState(false);
   const notifRef = useRef<HTMLDivElement>(null);
 
@@ -88,29 +89,23 @@ export default function DashboardLayout({
   };
 
   const getRelativeTime = (dateString: string) => {
-    const rtf = new Intl.RelativeTimeFormat('en', { numeric: 'always' });
-    const diffTime = new Date(dateString).getTime() - new Date().getTime();
-    
-    const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
-    if (Math.abs(diffDays) > 0) return rtf.format(diffDays, 'day');
-    
-    const diffHours = Math.round(diffTime / (1000 * 60 * 60));
-    if (Math.abs(diffHours) > 0) return rtf.format(diffHours, 'hour');
-    
-    const diffMinutes = Math.round(diffTime / (1000 * 60));
-    if (Math.abs(diffMinutes) > 0) return rtf.format(diffMinutes, 'minute');
-    
-    return "Just now";
+    const rtf = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
+    const diffMs = new Date(dateString).getTime() - new Date().getTime();
+    if (Math.abs(diffMs) < 60000) return "just now";
+    if (Math.abs(diffMs) < 3600000) return rtf.format(Math.round(diffMs / 60000), "minute");
+    if (Math.abs(diffMs) < 86400000) return rtf.format(Math.round(diffMs / 3600000), "hour");
+    return rtf.format(Math.round(diffMs / 86400000), "day");
   };
 
   const renderIcon = (iconName: string) => {
-    if (iconName === 'MousePointer2') return <MousePointer2 className="w-5 h-5" />;
-    if (iconName === 'TrendingUp') return <TrendingUp className="w-5 h-5" />;
-    if (iconName === 'Globe') return <Globe className="w-5 h-5" />;
-    if (iconName === 'Zap') return <Zap className="w-5 h-5" />;
-    if (iconName === 'Trophy') return <Trophy className="w-5 h-5" />;
-    if (iconName === 'Star') return <Star className="w-5 h-5" />;
-    return <CheckCircle2 className="w-5 h-5" />;
+    const cls = "w-4 h-4";
+    if (iconName === 'MousePointer2') return <MousePointer2 className={cls} />;
+    if (iconName === 'TrendingUp') return <TrendingUp className={cls} />;
+    if (iconName === 'Globe') return <Globe className={cls} />;
+    if (iconName === 'Zap') return <Zap className={cls} />;
+    if (iconName === 'Trophy') return <Trophy className={cls} />;
+    if (iconName === 'Star') return <Star className={cls} />;
+    return <CheckCircle2 className={cls} />;
   };
 
   return (
@@ -119,113 +114,83 @@ export default function DashboardLayout({
       <Sidebar />
 
       <div className="flex-1 flex flex-col min-w-0">
-        {/* ── Global Dashboard Header ── */}
-        <header className="h-[72px] flex-shrink-0 flex items-center justify-between px-6 lg:px-8 bg-background-secondary border-b border-[var(--dash-sidebar-border)] sticky top-0 z-40 backdrop-blur-sm">
-
-          {/* Spacer to push actions to the right */}
-          <div className="flex-1" />
-
-          {/* Right Actions */}
-          <div className="flex items-center gap-3 ml-4">
+        <header className="h-16 flex-shrink-0 flex items-center justify-end gap-2 px-6 lg:px-8 bg-background-secondary border-b border-border sticky top-0 z-40">
+          <Link href="/dashboard" className="md:hidden mr-auto font-display font-extrabold text-lg tracking-tight text-text">
+            Shortlist<span className="text-primary">Me</span>
+          </Link>
+          <div className="w-9 h-9 flex items-center justify-center">
             <ThemeToggle />
+          </div>
 
-            <div className="relative" ref={notifRef}>
-              <button 
-                id="tour-notifications"
-                onClick={() => setShowNotifications(!showNotifications)}
-                className={`relative w-9 h-9 rounded-xl bg-[var(--dash-upload-bg)] border ${showNotifications ? 'border-emerald-500/50 text-emerald-500 shadow-[0_0_15px_-3px_rgba(16,185,129,0.2)]' : 'border-[var(--dash-card-border)] text-text-secondary'} flex items-center justify-center hover:text-text hover:border-emerald-500/30 transition-all`}
-              >
-                <Bell className="w-4 h-4" />
-                {unreadCount > 0 && (
-                  <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 bg-emerald-500 border-2 border-background-secondary rounded-full flex items-center justify-center text-[9px] font-black text-white shadow-sm">
-                    {unreadCount > 9 ? '9+' : unreadCount}
-                  </span>
-                )}
-              </button>
+          <div className="relative" ref={notifRef}>
+            <button
+              id="tour-notifications"
+              onClick={() => setShowNotifications(!showNotifications)}
+              aria-label={unreadCount > 0 ? `Notifications, ${unreadCount} unread` : "Notifications"}
+              aria-expanded={showNotifications}
+              className={`relative w-9 h-9 rounded-lg flex items-center justify-center transition-colors hover:bg-background-tertiary hover:text-text ${showNotifications ? "bg-background-tertiary text-text" : "text-text-secondary"}`}
+            >
+              <Bell className="w-[18px] h-[18px]" />
+              {unreadCount > 0 && (
+                <span className="absolute top-1 right-1 min-w-4 h-4 px-1 bg-primary rounded-full flex items-center justify-center text-[10px] font-semibold text-white">
+                  {unreadCount > 9 ? "9+" : unreadCount}
+                </span>
+              )}
+            </button>
 
-              {showNotifications && (
-                <div className="absolute right-0 mt-3 w-80 sm:w-96 bg-background rounded-2xl border border-[var(--dash-card-border)] shadow-xl z-50 overflow-hidden origin-top-right animate-in fade-in zoom-in-95 duration-200">
-                  <div className="p-4 border-b border-[var(--dash-card-border)] flex items-center justify-between bg-background-secondary/50">
-                    <h3 className="font-black text-text">Notifications</h3>
-                    {unreadCount > 0 && (
-                      <span className="text-[10px] font-bold text-emerald-500 bg-emerald-500/10 px-2.5 py-1 rounded-full uppercase tracking-wider border border-emerald-500/20">
-                        {unreadCount} New
-                      </span>
-                    )}
-                  </div>
-                  <div className="max-h-[320px] overflow-y-auto p-2">
-                    {notifications.length > 0 ? (
-                      notifications.map((n) => (
-                        <div 
-                          key={n.id} 
-                          onClick={() => !n.isRead && markAsRead(n.id)}
-                          className={`p-3 rounded-xl transition-colors group flex gap-4 ${!n.isRead ? 'bg-[var(--dash-upload-bg)] cursor-pointer hover:bg-emerald-500/5' : 'cursor-default opacity-80'}`}
-                        >
-                          <div className={`w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 ${!n.isRead ? 'bg-emerald-500/10 text-emerald-500' : 'bg-background-tertiary text-text-muted border border-border'}`}>
-                            {renderIcon(n.icon)}
-                          </div>
-                          <div>
-                            <p className="text-sm">
-                              <span className={`font-bold transition-colors ${!n.isRead ? 'text-text group-hover:text-emerald-500' : 'text-text-secondary'}`}>
-                                {n.title}
-                              </span>
-                            </p>
-                            <p className={`text-xs mt-1 leading-relaxed ${!n.isRead ? 'text-text-secondary' : 'text-text-muted'}`}>{n.message}</p>
-                            <p className="text-[10px] text-text-muted mt-2 font-bold uppercase tracking-wider">{getRelativeTime(n.createdAt)}</p>
-                          </div>
-                        </div>
-                      ))
-                    ) : (
-                      <div className="p-6 text-center text-text-muted text-sm font-medium">
-                        No notifications yet.
-                      </div>
-                    )}
-                  </div>
-                  <div className="p-3 border-t border-[var(--dash-card-border)] text-center bg-background-secondary/50">
-                    <button 
-                      onClick={markAllAsRead}
-                      disabled={unreadCount === 0}
-                      className={`text-xs font-bold transition-colors ${unreadCount > 0 ? 'text-text-secondary hover:text-emerald-500 cursor-pointer' : 'text-text-muted opacity-50 cursor-not-allowed'}`}
-                    >
+            {showNotifications && (
+              <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-background rounded-xl border border-border shadow-lg z-50 overflow-hidden">
+                <div className="px-4 h-12 border-b border-border flex items-center justify-between">
+                  <h3 className="font-semibold text-sm text-text">Notifications</h3>
+                  {unreadCount > 0 && (
+                    <button onClick={markAllAsRead} className="text-xs font-medium text-text-secondary hover:text-text">
                       Mark all as read
                     </button>
-                  </div>
+                  )}
                 </div>
-              )}
-            </div>
-
-            <div className="w-px h-6 bg-[var(--dash-card-border)]" />
-
-            <div className="flex items-center gap-2.5 cursor-pointer group">
-              <div className="text-right hidden sm:block">
-                <p className="text-xs font-bold text-text leading-tight">
-                  {user?.firstName ?? "Loading..."} {user?.lastName ?? ""}
-                </p>
-                <p className="text-[10px] font-medium text-text-muted">
-                  {user?.primaryEmailAddress?.emailAddress ?? ""}
-                </p>
+                <div className="max-h-[360px] overflow-y-auto">
+                  {notifications.length > 0 ? (
+                    notifications.map((n) => (
+                      <div
+                        key={n.id}
+                        onClick={() => !n.isRead && markAsRead(n.id)}
+                        className={`px-4 py-3 flex gap-3 border-b border-border last:border-0 ${!n.isRead ? "cursor-pointer hover:bg-background-tertiary" : ""}`}
+                      >
+                        <div className={`mt-0.5 ${!n.isRead ? "text-primary" : "text-text-muted"}`}>{renderIcon(n.icon)}</div>
+                        <div className="min-w-0 flex-1">
+                          <p className={`text-sm ${!n.isRead ? "font-semibold text-text" : "text-text-secondary"}`}>{n.title}</p>
+                          <p className="text-sm text-text-secondary mt-0.5 leading-snug">{n.message}</p>
+                          <p className="text-xs text-text-muted mt-1">{getRelativeTime(n.createdAt)}</p>
+                        </div>
+                        {!n.isRead && <span className="mt-2 w-2 h-2 rounded-full bg-primary shrink-0" aria-label="Unread" />}
+                      </div>
+                    ))
+                  ) : (
+                    <p className="p-6 text-center text-sm text-text-muted">Nothing yet. You&apos;ll see a note here when someone visits your page.</p>
+                  )}
+                </div>
               </div>
-              <div className="w-8 h-8 rounded-full bg-emerald-500/10 border border-emerald-500/20 overflow-hidden flex items-center justify-center group-hover:border-emerald-500/50 transition-all">
-                {user?.imageUrl ? (
-                  <img src={user.imageUrl} alt="Avatar" className="w-full h-full object-cover" />
-                ) : (
-                  <span className="text-xs font-bold text-emerald-500">
-                    {user?.firstName?.[0] ?? "U"}
-                  </span>
-                )}
-              </div>
-            </div>
+            )}
           </div>
+
+          <button
+            onClick={() => signOut({ redirectUrl: "/" })}
+            className="md:hidden w-9 h-9 rounded-lg flex items-center justify-center text-text-secondary hover:bg-background-tertiary hover:text-text"
+            aria-label="Sign out"
+          >
+            <LogOut className="w-[18px] h-[18px]" />
+          </button>
         </header>
 
-        {/* ── Page Content ── */}
         <div className="flex-1 overflow-y-auto flex flex-col">
-          <main className="flex-1 p-6 lg:p-8 pt-6 pb-24 md:pb-8">
-            <Suspense fallback={
-              <div className="flex items-center justify-center min-h-[400px]">
-                <Loader2 className="w-8 h-8 text-emerald-500 animate-spin" />
-              </div>
-            }>
+          <main className="flex-1 p-6 lg:p-8 pb-24 md:pb-8">
+            <Suspense
+              fallback={
+                <div className="flex items-center justify-center min-h-[400px]">
+                  <Loader2 className="w-6 h-6 text-text-muted animate-spin" />
+                </div>
+              }
+            >
               {children}
             </Suspense>
           </main>
