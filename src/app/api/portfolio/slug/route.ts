@@ -1,11 +1,12 @@
 import { auth } from "@clerk/nextjs/server";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/server/db";
+import { RESERVED_SLUGS } from "@/lib/site";
 
 function isSlugValid(slug: string): boolean {
   // Only allow lowercase letters, numbers, and hyphens. No leading or trailing hyphens.
   const regex = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-  return regex.test(slug) && slug.length >= 3 && slug.length <= 48;
+  return regex.test(slug) && slug.length >= 3 && slug.length <= 48 && !RESERVED_SLUGS.has(slug);
 }
 
 export async function GET(req: NextRequest) {
