@@ -1,4 +1,4 @@
-/* Footer wordmark, as on Clackboard: letters rise in when scrolled to, lift on hover, and light up as you type them. */
+/* Footer wordmark. Clackboard's rises in the same way; ShortlistMe's own touch is a highlighter stroke, like marking a resume. */
 .mark {
   position: relative;
   display: flex;
@@ -21,13 +21,28 @@
 }
 .word {
   position: relative;
+  isolation: isolate;
   font: 800 min(15.5vw, 176px) / 0.82 var(--font-display);
   letter-spacing: -0.055em;
   white-space: nowrap;
   padding: 0 0.04em;
   perspective: 900px;
 }
-/* Each letter has its own gradient so it can move like a keycap; the padding keeps glyph edges inside the painted box. */
+/* The highlighter: a slightly tilted green band behind the letters. */
+.word::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -0.04em;
+  right: -0.04em;
+  top: 38%;
+  height: 30%;
+  border-radius: 0.06em;
+  background: color-mix(in srgb, var(--primary) 24%, transparent);
+  transform: rotate(-1.2deg);
+  transform-origin: 0 50%;
+}
+/* Each letter has its own gradient so it can move on its own; the padding keeps glyph edges inside the painted box. */
 .word span {
   display: inline-block;
   padding: 0.12em 0.08em;
@@ -38,16 +53,12 @@
   color: transparent;
   -webkit-text-fill-color: transparent;
   transform-origin: 50% 100%;
-  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), -webkit-text-fill-color 0.6s, text-shadow 0.6s;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), -webkit-text-fill-color 0.3s;
 }
+/* Hovering a letter shortlists it. */
 .word span:hover {
-  transform: translateY(-3%);
-}
-.word span.lit {
   -webkit-text-fill-color: var(--primary);
-  text-shadow: 0 0 32px color-mix(in srgb, var(--primary) 35%, transparent);
-  transform: translateY(5%) scaleY(0.96);
-  transition-duration: 0.06s;
+  transform: translateY(-4%);
 }
 .pre .word span {
   opacity: 0;
@@ -58,8 +69,30 @@
   transform: none;
   transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 60ms), opacity 0.8s calc(var(--i) * 60ms);
 }
+.pre .word::before {
+  transform: rotate(-1.2deg) scaleX(0);
+}
+.pre.in .word::before {
+  transform: rotate(-1.2deg) scaleX(1);
+  transition: transform 0.9s cubic-bezier(0.6, 0, 0.2, 1) 0.5s;
+}
+/* The beating heart in "Made with ♥". */
+.heart {
+  display: inline-block;
+  color: #e0443a;
+  animation: beat 1.8s ease-in-out infinite;
+}
+@keyframes beat {
+  0%, 50%, 100% { transform: scale(1); }
+  12% { transform: scale(1.25); }
+  24% { transform: scale(1); }
+  36% { transform: scale(1.15); }
+}
 @media (prefers-reduced-motion: reduce) {
-  .word span {
+  .word span,
+  .word::before,
+  .heart {
+    animation: none !important;
     transform: none !important;
     opacity: 1 !important;
   }
