@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BigMark } from "@/components/BigMark";
 
 interface PublicFooterProps {
   primaryColor?: string;
@@ -66,8 +67,8 @@ export default function PublicFooter({ primaryColor, backgroundColor, textColor,
 
   const linkClass = "text-[14px] text-text-secondary transition-colors hover:text-text";
   return (
-    <footer className="border-t border-border bg-background-secondary text-text">
-      <div className="mx-auto max-w-5xl px-6 py-14">
+    <footer className="overflow-hidden border-t border-border bg-background-secondary text-text">
+      <div className="mx-auto max-w-5xl px-6 pt-14 pb-6">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))] lg:gap-8">
           <div className="max-w-xs">
             <Wordmark />
@@ -93,8 +94,13 @@ export default function PublicFooter({ primaryColor, backgroundColor, textColor,
             </nav>
           ))}
         </div>
-
-        <p className="mt-12 border-t border-border pt-7 text-[13px] text-text-secondary">© {year} ShortlistMe</p>
+      </div>
+      <BigMark word="ShortlistMe" />
+      <div className="relative mx-auto flex max-w-5xl flex-wrap justify-between gap-4 border-t border-border px-6 pt-5 pb-7 text-[13px] text-text-secondary">
+        <span>© {year} ShortlistMe</span>
+        <a href="mailto:tusharbhardwaj2617@gmail.com" className="transition-colors hover:text-text">
+          tusharbhardwaj2617@gmail.com
+        </a>
       </div>
     </footer>
   );
