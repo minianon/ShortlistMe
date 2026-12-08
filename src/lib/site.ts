@@ -21,7 +21,7 @@ export const FAQS = [
   },
   {
     q: "Can I change what it wrote?",
-    a: "Yes. You can edit any text, remove entries, add skills, hide whole sections, and pick one of 14 themes or a colour of your own. Nothing goes live until you publish.",
+    a: "Yes. You can edit any text, remove entries, add skills, hide whole sections, and pick one of 14 themes or a colour of your own. Your changes go on your page when you press Publish.",
   },
   {
     q: "What file should I upload?",
@@ -29,7 +29,7 @@ export const FAQS = [
   },
   {
     q: "Who can see my resume?",
-    a: "Nobody else. The file stays with your account so you can rebuild from it, and it never appears on your page. Your portfolio is public once you publish it, and you can hide it again from settings. We don't sell your data.",
+    a: "Nobody else. The file stays with your account so you can rebuild from it, and it never appears on your page. Your portfolio page is public as soon as it is built, and you can hide it from settings. We don't sell your data.",
   },
   {
     q: "How much does it cost?",

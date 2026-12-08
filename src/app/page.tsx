@@ -17,12 +17,12 @@ const STEPS = [
     body: "A PDF up to 4.5 MB. ShortlistMe reads it and pulls out your roles, projects, skills, education and links.",
   },
   {
-    title: "Check it over",
-    body: "Everything it found opens in an editor. Fix anything it got wrong, hide sections you don't want, and pick a theme or your own colour.",
+    title: "Get your page",
+    body: "It goes live straight away at an address made from your name, like shortlistme.site/yourname. You can change the address or hide the page in settings.",
   },
   {
-    title: "Publish",
-    body: "Pick your address, like shortlistme.site/yourname, and send it to whoever you like. You can make it private again from settings.",
+    title: "Fix it up",
+    body: "Everything it found opens in an editor. Fix anything it got wrong, hide sections you don't want, pick a theme or your own colour, then publish the changes.",
   },
 ];
 
