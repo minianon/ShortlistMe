@@ -60,7 +60,9 @@ function GuideContent() {
       return { element: selector, ...stepConfig };
     };
 
-    const BRANDING = 'Shortlist<span class="text-emerald-500 font-bold">Me</span>';
+    // Only steps whose element is on the page (the checklist shows once a portfolio exists).
+    const present = <T extends { element?: unknown }>(steps: T[]) =>
+      steps.filter((st) => typeof st.element !== "string" || document.querySelector(st.element));
 
     const startTour = (steps: any[], onCompletePhase: () => void, timeoutMs: number = 500, nextLabel: string = "Done") => {
       if (document.querySelector('.introjs-helperLayer')) return; // Already active
@@ -110,25 +112,17 @@ function GuideContent() {
 
     if (currentPhase === "overview" && pathname === "/dashboard" && activePhaseRef.current !== "overview") {
       activePhaseRef.current = "overview";
-      waitForElements(["#tour-sync-resume", "#tour-mission-control", "#tour-profile-strength", "#tour-notifications", ".tour-portfolio-studio"], () => {
-        startTour([
-          { intro: `<div class="text-center py-4">
-              <h2 class="text-2xl font-black mb-2">Welcome to ${BRANDING}</h2>
-              <p class="text-emerald-500 font-bold tracking-widest text-xs uppercase mb-6">Onboarding Tour</p>
-              <div class="text-sm text-text-secondary leading-relaxed font-medium italic">
-                Your journey to a standout professional brand starts here.<br/>
-                Ready to dominate the job market?
-              </div>
-            </div>` },
-          { element: "#tour-sync-resume", intro: "<b>Sync with Resume</b><br/><br/>Got a new job or updated skills? Drop your latest resume here to instantly rebuild your entire portfolio in seconds.", position: "bottom" },
-          { element: "#tour-mission-control", intro: "<b>Mission Control</b><br/><br/>This is your fast-track to everything important. Jump straight into editing, analytics, or settings from here.", position: "bottom" },
-          { element: "#tour-profile-strength", intro: "<b>Profile Strength</b><br/><br/>Make sure your profile stands out. We'll guide you step-by-step to achieve a perfect 100% completion.", position: "bottom" },
-          { element: "#tour-notifications", intro: "<b>Stay in the Loop</b><br/><br/>Never miss a beat. Get instant notifications whenever someone visits your portfolio or interacts with your content.", position: "bottom" },
-          getTourStep(".tour-portfolio-studio", { intro: "<b>Next Stop: Portfolio Studio</b><br/><br/>Ready to make it yours? Let's dive into the Studio to customize your theme and design.", position: "right" })
-        ], () => {
+      waitForElements(["#tour-sync-resume", "#tour-notifications", ".tour-portfolio-studio"], () => {
+        startTour(present([
+          { intro: "<b>Welcome to ShortlistMe</b><br/><br/>A quick look round the dashboard. You can skip it at any point." },
+          { element: "#tour-sync-resume", intro: "<b>Your resume</b><br/><br/>Upload a PDF here to build your portfolio. Upload a newer one later to rebuild it.", position: "bottom" },
+          { element: "#tour-profile-strength", intro: "<b>What's missing</b><br/><br/>Things your page doesn't have yet. Each one opens the place to add it.", position: "bottom" },
+          { element: "#tour-notifications", intro: "<b>Notifications</b><br/><br/>You get a note here when someone opens your page, comes back to it, clicks a link or stays more than two minutes.", position: "bottom" },
+          getTourStep(".tour-portfolio-studio", { intro: "<b>Portfolio</b><br/><br/>Next, the editor, where you change what's on your page and how it looks.", position: "right" })
+        ]), () => {
           localStorage.setItem("shortlistme_tour_phase", "portfolio");
           router.push("/dashboard/portfolio?edit=true");
-        }, 500, "Go to Studio");
+        }, 500, "Open the editor");
       });
     }
 
@@ -136,21 +130,13 @@ function GuideContent() {
       activePhaseRef.current = "portfolio";
       waitForElements(["#tour-editor-sidebar", "#tour-preview-frame", ".tour-insights"], () => {
         startTour([
-          { intro: `<div class="text-center py-4">
-              <h2 class="text-2xl font-black mb-2">Portfolio Studio</h2>
-              <p class="text-emerald-500 font-bold tracking-widest text-xs uppercase mb-6">Editor Guide</p>
-              <div class="text-sm text-text-secondary leading-relaxed font-medium italic">
-                Where AI meets art. Shape your identity and craft a<br/>
-                design that leaves a lasting impression.
-              </div>
-            </div>` },
-          { element: "#tour-editor-sidebar", intro: "<b>The Editor</b><br/><br/>Tweak your experiences, configure layouts, and shape your identity using these core tools.", position: "right" },
-          { element: "#tour-preview-frame", intro: "<b>Real-time Preview</b><br/><br/>What you see is exactly what recruiters will get. Watch your changes compile in real-time right here.", position: "left" },
-          getTourStep(".tour-insights", { intro: "<b>Ready for Insights?</b><br/><br/>Once you publish, you'll want to see who's visiting. Let's check out the Analytics engine next.", position: "right" })
+          { element: "#tour-editor-sidebar", intro: "<b>Your details</b><br/><br/>Edit text, remove entries, hide sections and pick a theme here.", position: "right" },
+          { element: "#tour-preview-frame", intro: "<b>Preview</b><br/><br/>This is how your page will look. Press Publish to put your changes live.", position: "left" },
+          getTourStep(".tour-insights", { intro: "<b>Analytics</b><br/><br/>Next, who has been looking at your page.", position: "right" })
         ], () => {
           localStorage.setItem("shortlistme_tour_phase", "insights");
           router.push("/dashboard/analytics");
-        }, 500, "Check Insights");
+        }, 500, "Open analytics");
       });
     }
 
@@ -158,21 +144,13 @@ function GuideContent() {
       activePhaseRef.current = "insights";
       waitForElements(["#tour-insights-metrics", "#tour-insights-graph", ".tour-settings"], () => {
         startTour([
-          { intro: `<div class="text-center py-4">
-              <h2 class="text-2xl font-black mb-2">Performance Insights</h2>
-              <p class="text-emerald-500 font-bold tracking-widest text-xs uppercase mb-6">Analytics Guide</p>
-              <div class="text-sm text-text-secondary leading-relaxed font-medium italic">
-                Stop guessing. Start growing. Track every view,<br/>
-                click, and interaction in real-time.
-              </div>
-            </div>` },
-          { element: "#tour-insights-metrics", intro: "<b>Key Metrics</b><br/><br/>Monitor unique visitors and track exactly how many people interacted with your custom links today.", position: "bottom" },
-          { element: "#tour-insights-graph", intro: "<b>Live Trends</b><br/><br/>Watch your growth curve by switching between different historical time ranges right here.", position: "bottom" },
-          getTourStep(".tour-settings", { intro: "<b>One last thing...</b><br/><br/>Let's wrap this up by taking a quick look at your custom portfolio settings.", position: "right" })
+          { element: "#tour-insights-metrics", intro: "<b>The numbers</b><br/><br/>Views, unique visitors, link clicks and time spent on your page.", position: "bottom" },
+          { element: "#tour-insights-graph", intro: "<b>Over time</b><br/><br/>Views and clicks by day. You can change the date range.", position: "bottom" },
+          getTourStep(".tour-settings", { intro: "<b>Settings</b><br/><br/>Last stop: your page's address and who can see it.", position: "right" })
         ], () => {
           localStorage.setItem("shortlistme_tour_phase", "settings");
           router.push("/dashboard/settings?tab=General");
-        }, 500, "View Settings");
+        }, 500, "Open settings");
       });
     }
 
@@ -180,31 +158,13 @@ function GuideContent() {
       activePhaseRef.current = "settings";
       waitForElements(["#tour-settings-brand", "#tour-settings-visibility"], () => {
         startTour([
-          { intro: `<div class="text-center py-4">
-              <h2 class="text-2xl font-black mb-2">General Settings</h2>
-              <p class="text-emerald-500 font-bold tracking-widest text-xs uppercase mb-6">System Config</p>
-              <div class="text-sm text-text-secondary leading-relaxed font-medium italic">
-                The cockpit of your profile. Fine-tune your brand<br/>
-                and take full control of your digital presence.
-              </div>
-            </div>` },
-          { element: "#tour-settings-brand", intro: "<b>Claim Your Brand</b><br/><br/>Want a professional link? Reserve your custom URL here before someone else takes it.", position: "bottom" },
-          { element: "#tour-settings-visibility", intro: `<b>Public Visibility</b><br/><br/>Not ready for the world to see your profile yet? Toggle this off anytime.`, position: "bottom" },
-          { intro: `<div class="text-center py-6">
-              <div class="w-16 h-16 bg-emerald-500/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
-                <span class="text-2xl font-black tracking-tighter">S<span class="text-emerald-500">M</span></span>
-              </div>
-              <h2 class="text-2xl font-black mb-2">You're all set!</h2>
-              <p class="text-emerald-500 font-bold tracking-widest text-xs uppercase mb-6">Ready for Lift-off</p>
-              <div class="text-sm text-text-secondary leading-relaxed">
-                Your professional journey has just leveled up.<br/>
-                Go forth and enjoy <b>${BRANDING}</b>.
-              </div>
-            </div>` }
+          { element: "#tour-settings-brand", intro: "<b>Your address</b><br/><br/>Change the link to your page, like shortlistme.site/yourname.", position: "bottom" },
+          { element: "#tour-settings-visibility", intro: "<b>Visibility</b><br/><br/>Turn this off to hide your page.", position: "bottom" },
+          { intro: "<b>That's everything</b><br/><br/>Everything here is in the sidebar whenever you need it." }
         ], () => {
           localStorage.setItem("shortlistme_onboarding_done", "true");
           router.push("/dashboard");
-        }, 500, "Finish Tour");
+        }, 500, "Finish");
       });
     }
 
@@ -229,10 +189,10 @@ function GuideContent() {
         pointer-events: auto !important;
       }
       
-      /* --- Premium UI Card Look (Unified) --- */
+      /* Tooltip card */
       .introjs-tooltip {
         background: var(--bg) !important;
-        border-radius: 24px !important;
+        border-radius: 12px !important;
         border: 1px solid var(--border) !important;
         padding: 24px 24px 84px 24px !important; 
         width: calc(100vw - 40px) !important; /* Mobile fallback */
@@ -286,7 +246,7 @@ function GuideContent() {
         justify-content: flex-end !important;
         gap: 12px !important;
         background: var(--bg-secondary) !important;
-        border-radius: 0 0 24px 24px !important;
+        border-radius: 0 0 12px 12px !important;
       }
       
       .introjs-button {
@@ -295,9 +255,9 @@ function GuideContent() {
         background: var(--primary) !important;
         color: white !important;
         font-family: var(--font-body) !important;
-        font-weight: 700 !important;
+        font-weight: 600 !important;
         font-size: 14px !important;
-        border-radius: 12px !important;
+        border-radius: 8px !important;
         padding: 10px 24px !important;
         min-width: 80px !important; /* Consistent button width */
         text-align: center !important;
@@ -308,8 +268,6 @@ function GuideContent() {
 
       .introjs-button:hover {
         background: var(--primary-dark) !important;
-        transform: translateY(-1px) !important;
-        box-shadow: var(--shadow-md) !important;
       }
 
       .introjs-prevbutton {
@@ -325,9 +283,9 @@ function GuideContent() {
         background: var(--bg-tertiary) !important;
         color: var(--text) !important;
         font-family: var(--font-body) !important;
-        font-weight: 700 !important;
+        font-weight: 600 !important;
         font-size: 14px !important;
-        border-radius: 12px !important;
+        border-radius: 8px !important;
         padding: 10px 24px !important;
         text-align: center !important;
         transition: all 0.2s ease !important;
@@ -338,7 +296,6 @@ function GuideContent() {
 
       .introjs-skipbutton:hover {
         background: var(--border) !important;
-        transform: translateY(-1px) !important;
       }
 
       /* Fix button order: Prev ... Skip, Next */
@@ -366,13 +323,13 @@ function GuideContent() {
         display: none !important;
       }
 
-      /* --- Progress Bar (Sleek Emerald Line at Top) --- */
+      /* Progress bar along the top */
       .introjs-progress {
         background-color: var(--border) !important;
         height: 4px !important;
         margin: 0 !important;
         padding: 0 !important;
-        border-radius: 24px 24px 0 0 !important;
+        border-radius: 12px 12px 0 0 !important;
         position: absolute !important;
         top: 0 !important;
         left: 0 !important;
@@ -381,14 +338,8 @@ function GuideContent() {
         z-index: 100 !important;
       }
       .introjs-progressbar {
-        background: linear-gradient(to right, #10b981, #34d399, #10b981) !important;
-        background-size: 200% auto !important;
-        animation: progress-glow 2s linear infinite !important;
+        background: var(--primary) !important;
         height: 100% !important;
-      }
-      @keyframes progress-glow {
-        0% { background-position: 0% 50%; }
-        100% { background-position: 200% 50%; }
       }
 
       .introjs-tooltip {

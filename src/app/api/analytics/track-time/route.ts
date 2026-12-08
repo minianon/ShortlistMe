@@ -37,8 +37,8 @@ export async function POST(req: NextRequest) {
         await prisma.notification.create({
           data: {
             userId: visit.portfolio.user.id,
-            title: "High Interest Alert",
-            message: `Someone is diving deep into your work! A visitor has been exploring for over 2 minutes.`,
+            title: "Long visit",
+            message: "Someone has spent more than two minutes on your page.",
             type: alertType,
             icon: "Zap",
           }

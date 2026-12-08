@@ -16,23 +16,23 @@ export const SITE_DESCRIPTION =
 /** The FAQ shown on the home page, also published as FAQPage structured data. */
 export const FAQS = [
   {
-    q: "How does the AI generate my portfolio?",
-    a: "Our proprietary AI engine analyzes your resume's structure, keywords, and work history. It then maps this data to a curated collection of high-fidelity design templates, automatically selecting layouts that best highlight your specific career strengths.",
+    q: "How does it build my portfolio?",
+    a: "It reads the text and links in your PDF and sends the text to an AI model, which picks out your name, roles, projects, skills, education and links. Those fill a one-page layout. Every portfolio uses the same layout, and you choose the theme.",
   },
   {
-    q: "Is my resume data kept private?",
-    a: "Yes. Your data is encrypted and stored securely. We do not sell your personal information or use it to train public models.",
+    q: "Can I change what it wrote?",
+    a: "Yes. You can edit any text, remove entries, add skills, hide whole sections, and pick one of 14 themes or a colour of your own. Your changes go on your page when you press Publish.",
   },
   {
-    q: "Can I customize the design after generation?",
-    a: "Absolutely! The AI gives you a huge head start, but you have full control over colors, fonts, layouts, and individual project descriptions.",
+    q: "What file should I upload?",
+    a: "A PDF, up to 4.5 MB. If your resume is a Word file, save it as a PDF first.",
   },
   {
-    q: "What formats can I export my portfolio in?",
-    a: "You can share the live web URL, export it as a clean PDF for email attachments, or pull it directly into Figma for expert-level pixel pushing.",
+    q: "Who can see my resume?",
+    a: "Nobody else. The file stays with your account so you can rebuild from it, and it never appears on your page. Your portfolio page is public as soon as it is built, and you can hide it from settings. We don't sell your data.",
   },
   {
-    q: "Do I need design skills to use ShortlistMe?",
-    a: "Not at all. The platform is built specifically for non-designers to have top-tier, designer-quality portfolios instantly.",
+    q: "How much does it cost?",
+    a: "Nothing. There's no paid plan.",
   },
 ];

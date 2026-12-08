@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/server/db";
 
+// linkType is like "linkedin_hero" or "email_cta"; the part before "_" names the link.
+const LINK_NAMES: Record<string, string> = { linkedin: "LinkedIn", github: "GitHub", twitter: "X", email: "email", project: "project" };
+
 export async function POST(req: NextRequest) {
   try {
     const { portfolioId, linkType, linkUrl, linkName } = await req.json();
@@ -22,13 +25,13 @@ export async function POST(req: NextRequest) {
 
     if (portfolio?.user) {
       const message = linkName 
-        ? `Someone just clicked your project "${linkName}"`
-        : `Someone just clicked your ${linkType.replace(/_/g, ' ')} link`;
+        ? `Someone clicked your project "${linkName}".`
+        : `Someone clicked your ${LINK_NAMES[linkType.split("_")[0]] ?? linkType.split("_")[0]} link.`;
 
       await prisma.notification.create({
         data: {
           userId: portfolio.user.id,
-          title: "New Engagement",
+          title: "Link clicked",
           message: message,
           type: "engagement",
           icon: "MousePointer2"

@@ -28,16 +28,6 @@
   --shadow-ambient: 0px 12px 32px rgba(17, 17, 16, 0.04);
   --shadow-float: 0px 4px 16px rgba(17, 17, 16, 0.08);
 
-  /* Auth Luxe Variables */
-  --auth-glass-bg: rgba(255, 255, 255, 0.7);
-  --auth-glass-border: rgba(0, 0, 0, 0.08);
-  --auth-input-bg: #ffffff;
-  --auth-input-border: #e2e8f0;
-  --auth-text-primary: #0f172a;
-  --auth-text-secondary: #64748b;
-  --auth-social-bg: #ffffff;
-  --auth-social-border: #e2e8f0;
-
   /* Dashboard Variables */
   --dash-sidebar-bg: #ffffff;
   --dash-sidebar-border: #e8e7e1;
@@ -66,16 +56,6 @@
 
   --shadow-ambient: 0px 12px 32px rgba(0, 0, 0, 0.25);
   --shadow-float: 0px 4px 16px rgba(0, 0, 0, 0.35);
-
-  /* Auth Luxe Variables (Dark) */
-  --auth-glass-bg: rgba(255, 255, 255, 0.03);
-  --auth-glass-border: rgba(255, 255, 255, 0.1);
-  --auth-input-bg: rgba(255, 255, 255, 0.03);
-  --auth-input-border: rgba(255, 255, 255, 0.1);
-  --auth-text-primary: #ffffff;
-  --auth-text-secondary: rgba(255, 255, 255, 0.4);
-  --auth-social-bg: rgba(255, 255, 255, 0.05);
-  --auth-social-border: rgba(255, 255, 255, 0.1);
 
   /* Dashboard Variables (Dark) */
   --dash-sidebar-bg: #111110;
@@ -781,22 +761,20 @@ div.theme-mockup-sync {
   90%, 100% { box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 0 rgba(16, 185, 129, 0); }
 }
 
-/* ── Clerk Overrides (Universal Visibility Fix) ── */
+/* ── Clerk: sits on the page with the site's own colours ── */
 .cl-rootBox {
   width: 100% !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
 }
 
-.cl-card, .cl-footer, .cl-main, .cl-form {
+.cl-cardBox, .cl-card, .cl-footer, .cl-main, .cl-form {
   background: transparent !important;
   box-shadow: none !important;
   border: none !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
   width: 100% !important;
+}
+
+.cl-card {
+  padding: 0 0 1.5rem !important;
 }
 
 .cl-headerTitle, .cl-headerSubtitle {
@@ -804,76 +782,51 @@ div.theme-mockup-sync {
 }
 
 .cl-socialButtonsBlockButton {
-  background-color: var(--auth-social-bg) !important;
-  border: 1px solid var(--auth-social-border) !important;
-  color: var(--auth-text-primary) !important;
-  transition: all 0.2s ease !important;
+  background-color: var(--bg) !important;
+  /* not --border: Clerk sets its own --border on its buttons */
+  border: 1px solid var(--border-strong) !important;
+  color: var(--text) !important;
 }
 
 .cl-socialButtonsBlockButton:hover {
-  background-color: rgba(16, 185, 129, 0.05) !important;
-  border-color: rgba(16, 185, 129, 0.3) !important;
+  background-color: var(--bg-tertiary) !important;
 }
 
-.cl-socialButtonsBlockButtonText {
-  color: var(--auth-text-primary) !important;
-  font-weight: 700 !important;
-}
-
+.cl-socialButtonsBlockButtonText,
 .cl-formFieldLabel {
-  color: var(--auth-text-secondary) !important;
-  font-size: 0.75rem !important;
-  font-weight: 700 !important;
-  text-transform: uppercase !important;
-  letter-spacing: 0.05em !important;
-}
-
-.cl-formFieldInput {
-  background-color: var(--auth-input-bg) !important;
-  border: 1px solid var(--auth-input-border) !important;
-  color: var(--auth-text-primary) !important;
-  border-radius: 0.75rem !important;
-}
-
-.cl-formFieldInput:focus {
-  border-color: rgba(16, 185, 129, 0.5) !important;
-  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1) !important;
-}
-
-.cl-footerActionText {
-  color: var(--auth-text-secondary) !important;
+  color: var(--text) !important;
   font-weight: 500 !important;
 }
 
-.cl-footerActionLink {
-  color: #10b981 !important;
-  font-weight: 700 !important;
-  text-decoration: none !important;
+.cl-formFieldInput {
+  background-color: var(--bg) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text) !important;
+  border-radius: 0.5rem !important;
 }
 
-.cl-footerActionLink:hover {
-  color: #059669 !important;
-  text-decoration: underline !important;
+.cl-formFieldInput:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 1px var(--primary) !important;
+}
+
+.cl-footerActionText,
+.cl-dividerText {
+  color: var(--text-secondary) !important;
+}
+
+.cl-footerActionLink {
+  color: var(--primary) !important;
+  font-weight: 600 !important;
 }
 
 .cl-dividerLine {
-  background-color: var(--auth-input-border) !important;
-}
-
-.cl-dividerText {
-  color: var(--auth-text-secondary) !important;
-  font-size: 0.625rem !important;
-  font-weight: 800 !important;
-  text-transform: uppercase !important;
+  background-color: var(--border) !important;
 }
 
 .cl-formButtonPrimary {
-  background-color: #10b981 !important;
+  background-color: var(--primary) !important;
   color: white !important;
-}
-
-.dark .cl-formButtonPrimary {
-  color: black !important;
 }
 
 /* ── Public Portfolio Scroll Reveal Animations ── */
@@ -1054,7 +1007,7 @@ div.theme-mockup-sync {
 
 .introjs-helperLayer {
   background: rgba(255, 255, 255, 0.05) !important;
-  border: 2px dashed var(--primary) !important;
+  border: 2px solid var(--primary) !important;
   border-radius: 12px !important;
   box-shadow: 0 0 0 9999px rgba(0,0,0,0.6) !important;
 }
@@ -1066,8 +1019,8 @@ div.theme-mockup-sync {
   width: 44px !important;
   height: 22px !important;
   padding: 0 !important;
-  background-color: var(--bg-tertiary) !important;
-  border: 1px solid var(--border) !important;
+  background-color: transparent !important;
+  border: none !important;
   border-radius: 6px !important;
   box-sizing: border-box !important;
   display: block !important;
@@ -1085,12 +1038,12 @@ div.theme-mockup-sync {
 }
 
 .introjs-tooltip-header .introjs-skipbutton:hover {
-  background-color: var(--border) !important;
+  background-color: var(--bg-tertiary) !important;
   opacity: 1 !important;
 }
 
 .introjs-tooltip-header .introjs-skipbutton::after {
-  content: "SKIP";
+  content: "Skip";
   position: absolute !important;
   top: 0 !important;
   left: 0 !important;
@@ -1100,14 +1053,12 @@ div.theme-mockup-sync {
   align-items: center !important;
   justify-content: center !important;
   color: var(--text-secondary) !important;
-  font-size: 9px !important;
-  font-weight: 800 !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
   font-family: var(--font-body) !important;
-  letter-spacing: 0.1em !important;
-  text-transform: uppercase !important;
   line-height: 1 !important;
 }
 
 .introjs-tooltip-header .introjs-skipbutton * {
   display: none !important;
-}
+}
