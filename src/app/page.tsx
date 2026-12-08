@@ -83,7 +83,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="max-w-5xl mx-auto mt-16">
+          <div id="see-it-in-action" className="max-w-5xl mx-auto mt-16 scroll-mt-24">
             <div className="aspect-video rounded-xl overflow-hidden border border-border bg-black">
               <iframe
                 src="https://player.cloudinary.com/embed/?cloud_name=dkdhdiqy0&public_id=short_lu3hor&autoplay=true&muted=true&loop=true&player[show_logo]=false&player[skin]=minimal&player[controls]=false"
@@ -111,7 +111,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="px-6 py-20">
+        <section id="features" className="px-6 py-20 scroll-mt-20">
           <div className="max-w-5xl mx-auto">
             <h2 className={`${H2} text-center`}>After you send it</h2>
             <div className="mt-12 grid md:grid-cols-2 gap-4">
