@@ -6,6 +6,9 @@
  */
 export const SITE_URL = "https://shortlistme.site";
 export const SITE_NAME = "ShortlistMe";
+
+/** Site routes that sit beside /[username], so no portfolio may take them as its slug. */
+export const RESERVED_SLUGS = new Set(["blog", "dashboard", "sign-in", "sign-up", "api"]);
 export const SITE_TAGLINE = "AI Portfolio Generator";
 export const SITE_DESCRIPTION =
   "ShortlistMe turns your resume into a live portfolio website in seconds. Upload a PDF resume, AI extracts your experience, projects and skills, and you get a shareable link with themes, a live editor and visitor analytics. No coding or design skills needed.";

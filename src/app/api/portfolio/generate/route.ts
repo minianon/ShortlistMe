@@ -5,6 +5,7 @@ import { prisma } from "@/server/db";
 import { supabaseAdmin } from "@/server/supabase";
 import { chatJSON, fallbackModel } from "@/server/ai";
 import * as pdfjs from "pdfjs-dist/legacy/build/pdf.mjs";
+import { RESERVED_SLUGS } from "@/lib/site";
 
 // Extract text and hyperlinks from a PDF buffer
 async function extractTextAndLinksFromPDF(buffer: Buffer): Promise<string> {
@@ -250,7 +251,7 @@ ${resumeText.slice(0, 8000)}`;
         },
         select: { id: true },
       });
-      if (!existing) break;
+      if (!existing && !RESERVED_SLUGS.has(slug)) break;
       attempt++;
       slug = `${baseSlug}-${attempt}`;
     }

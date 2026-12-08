@@ -49,6 +49,12 @@ export default function PublicFooter({
             <p className="max-w-xs text-sm leading-relaxed font-medium text-center md:text-left opacity-70">
               The world's most advanced AI-powered portfolio engine. Turn years of experience into a masterpiece in seconds.
             </p>
+            {/* Site footer only: themed footers sit on people's own portfolios. */}
+            {!isThemed && (
+              <Link href="/blog" className="text-sm font-semibold opacity-70 transition-opacity hover:opacity-100">
+                Blog
+              </Link>
+            )}
           </div>
 
           <div className="flex flex-col items-center md:items-end gap-4">
