@@ -115,7 +115,7 @@ function GuideContent() {
       waitForElements(["#tour-sync-resume", "#tour-notifications", ".tour-portfolio-studio"], () => {
         startTour(present([
           { intro: "<b>Welcome to ShortlistMe</b><br/><br/>A quick look round the dashboard. You can skip it at any point." },
-          { element: "#tour-sync-resume", intro: "<b>Your resume</b><br/><br/>Upload a PDF here to build your portfolio. Upload a newer one later to rebuild it.", position: "bottom" },
+          { element: "#tour-sync-resume", intro: "<b>Your resume</b><br/><br/>Upload a PDF or Word file here to build your portfolio. Upload a newer one later to rebuild it.", position: "bottom" },
           { element: "#tour-profile-strength", intro: "<b>What's missing</b><br/><br/>Things your page doesn't have yet. Each one opens the place to add it.", position: "bottom" },
           { element: "#tour-notifications", intro: "<b>Notifications</b><br/><br/>You get a note here when someone opens your page, comes back to it, clicks a link or stays more than two minutes.", position: "bottom" },
           getTourStep(".tour-portfolio-studio", { intro: "<b>Portfolio</b><br/><br/>Next, the editor, where you change what's on your page and how it looks.", position: "right" })

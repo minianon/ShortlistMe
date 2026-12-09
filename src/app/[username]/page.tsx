@@ -2,9 +2,8 @@ import { auth } from "@clerk/nextjs/server";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { prisma } from "@/server/db";
-import { MapPin, Mail, Phone, Globe, FolderGit2, Link2, ArrowRight, Lock, Sparkles, UserPlus, Zap, Palette, ShieldCheck, Check } from "lucide-react";
+import { Lock } from "lucide-react";
 import PublicFooter from "@/components/PublicFooter";
-import HeroBrowserAnimation from "@/components/HeroBrowserAnimation";
 import { recordVisit } from "@/lib/analytics";
 
 import PortfolioRenderer from "@/components/portfolio/PortfolioRenderer";
@@ -99,29 +98,11 @@ export default async function PublicPortfolioPage({
   const d = portfolio.publishedVersion.data as unknown as PortfolioData;
   const themeStyles = getThemeStyles(d);
 
-  // 5. Handle Private Portfolio access
+  // 5. Hidden pages: the owner gets a way to show it again, everyone else a short note
   if (!portfolio.isPublic) {
-    // Owner gets the glassmorphic preview
     if (userId === portfolio.user.clerkUserId) {
-      return (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-6 overflow-hidden">
-          {/* Blurred Background Layer (Showing what visitors see) */}
-          <div className="absolute inset-0 z-0 blur-[60px] opacity-50 pointer-events-none select-none scale-105">
-            <PrivateProfileView username={username} themeStyles={themeStyles} />
-          </div>
-          
-          {/* Dark Backdrop Overlay */}
-          <div className="absolute inset-0 z-10 bg-black/60 backdrop-blur-md" />
-          
-          {/* Center Control Card */}
-          <div className="relative z-20 w-full flex justify-center animate-fade-in-up">
-            <OwnerPrivateView username={username} themeStyles={themeStyles} />
-          </div>
-        </div>
-      );
+      return <OwnerPrivateView username={username} themeStyles={themeStyles} />;
     }
-    
-    // Everyone else sees the standard locked page
     return <PrivateProfileView username={username} themeStyles={themeStyles} />;
   }
 
@@ -148,80 +129,31 @@ export default async function PublicPortfolioPage({
 
 // ── Sub-Views ─────────────────────────────────────────────────────────────
 
+const btnBase = "h-10 px-5 inline-flex items-center justify-center gap-2 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap";
+
 function UnclaimedProfileView({ username, isLoggedIn }: { username: string, isLoggedIn: boolean }) {
-  const claimUrl = isLoggedIn 
-    ? `/dashboard/settings?claim=${username}` 
-    : `/sign-up?slug=${username}`;
+  const claimUrl = isLoggedIn
+    ? `/dashboard/settings?tab=General&claim=${encodeURIComponent(username)}`
+    : `/sign-up?slug=${encodeURIComponent(username)}`;
 
   return (
-    <div className="min-h-screen bg-background text-text selection:bg-emerald-500 selection:text-white flex flex-col font-sans transition-colors duration-300">
-      <main className="flex-1 flex flex-col items-center justify-center p-6 lg:p-12 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-emerald-500/5 rounded-full blur-[120px] -z-10 translate-x-1/2 -translate-y-1/2" />
-        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-emerald-500/5 rounded-full blur-[100px] -z-10 -translate-x-1/2 translate-y-1/2" />
-
-        <div className="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-[2fr_3fr] gap-12 lg:gap-20 items-center">
-          <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
-            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-emerald-500/10 border border-emerald-500/20 mb-6 animate-fade-up">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-              </span>
-              <span className="text-[10px] uppercase font-black tracking-[0.2em] text-emerald-500">Global URL Available</span>
-            </div>
-
-            <h1 className="text-5xl md:text-7xl font-black mb-6 tracking-tight animate-fade-up leading-[1.1]" style={{ fontFamily: "var(--font-display)", animationDelay: "100ms" }}>
-              Secure <span className="text-emerald-500 italic">@{username}</span>
-            </h1>
-
-            <p className="text-lg md:text-xl text-text-secondary mb-10 max-w-xl leading-relaxed font-medium animate-fade-up" style={{ animationDelay: "200ms" }}>
-              This premium username is waiting for its owner. Don't let your professional presence remain static—turn it into a <span className="text-text font-bold text-lg underline decoration-emerald-500/30">high-conversion portfolio</span> in under 10 seconds.
-            </p>
-
-            <div className="flex flex-col sm:flex-row items-center gap-4 animate-fade-up w-full sm:w-auto" style={{ animationDelay: "300ms" }}>
-              <Link
-                href={claimUrl}
-                className="h-14 px-8 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-base font-black transition-all shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 active:scale-[0.98] group whitespace-nowrap"
-              >
-                {isLoggedIn ? "Claim This Handle" : "Claim This Username"}
-                <Zap className="w-4 h-4 group-hover:scale-110 transition-transform" />
-              </Link>
-              <Link
-                href="/#features"
-                className="h-14 px-8 bg-white/5 border border-white/10 hover:bg-white/10 text-white rounded-xl text-base font-bold transition-all active:scale-[0.98] flex items-center justify-center whitespace-nowrap"
-              >
-                Learn more
-              </Link>
-            </div>
-
-            <div className="mt-12 flex items-center gap-3 text-xs font-bold text-text-muted uppercase tracking-widest animate-fade-up" style={{ animationDelay: "400ms" }}>
-              <div className="flex -space-x-2">
-                {[
-                  "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=48&h=48&fit=crop&crop=faces",
-                  "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=48&h=48&fit=crop&crop=faces",
-                  "https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=48&h=48&fit=crop&crop=faces"
-                ].map((url, i) => (
-                  <img
-                    key={i}
-                    src={url}
-                    alt="User"
-                    className="w-6 h-6 rounded-full border-2 border-background object-cover bg-background-tertiary"
-                  />
-                ))}
-              </div>
-              <span>Join 100+ professionals</span>
-            </div>
-          </div>
-
-          <div className="relative animate-fade-up w-full" style={{ animationDelay: "400ms" }}>
-            <div className="absolute -inset-4 bg-emerald-500/5 rounded-[3rem] blur-2xl -z-10" />
-            <div className="relative z-10 p-2 bg-background border border-border/50 rounded-[2.5rem] shadow-2xl backdrop-blur-sm">
-              <HeroBrowserAnimation username={username} />
-            </div>
-            <div>
-              <p className="mt-6 text-center text-[10px] text-text-muted font-bold tracking-widest uppercase">
-                Automate your professional storytelling.
-              </p>
-            </div>
+    <div className="min-h-screen bg-background text-text flex flex-col">
+      <main className="flex-1 flex items-center justify-center px-6 py-24">
+        <div className="max-w-md w-full">
+          <p className="text-sm text-text-muted">shortlistme.site/{username}</p>
+          <h1 className="mt-2 font-display text-3xl font-extrabold tracking-tight">Nobody has this address yet</h1>
+          <p className="mt-3 text-text-secondary leading-relaxed">
+            {isLoggedIn
+              ? "If you want it, you can move your page here from settings."
+              : "If it's your name, it can be yours. Sign up and upload your resume, and your page will use this address."}
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href={claimUrl} className={`${btnBase} bg-primary hover:bg-primary-dark text-white`}>
+              {isLoggedIn ? "Use this address" : "Take this address"}
+            </Link>
+            <Link href="/#how" className={`${btnBase} border border-border text-text hover:bg-background-tertiary`}>
+              How it works
+            </Link>
           </div>
         </div>
       </main>
@@ -234,157 +166,49 @@ function OwnerPrivateView({ username, themeStyles }: { username: string, themeSt
   const primary = themeStyles.primaryHex || "#10b981";
 
   return (
-    <div 
-      className="max-w-md w-full text-center p-10 md:p-14 rounded-[3rem] border shadow-2xl backdrop-blur-2xl relative overflow-hidden"
-      style={{ backgroundColor: `${themeStyles.surfaceSecondary}cc`, borderColor: `${primary}4d` }}
-    >
-      <div 
-        className="absolute inset-0 pointer-events-none opacity-20"
-        style={{ background: `linear-gradient(to bottom right, ${primary}, transparent)` }}
-      />
-      
-      <div className="relative z-10">
-        <div 
-          className="w-20 h-20 rounded-[2.25rem] flex items-center justify-center mx-auto mb-10 animate-fade-up shadow-sm border-2"
-          style={{ backgroundColor: `${primary}26`, borderColor: `${primary}4d` }}
-        >
-          <Lock className="w-9 h-9" style={{ color: primary }} />
+    <div className="min-h-screen flex flex-col" style={{ backgroundColor: themeStyles.surface, color: themeStyles.text }}>
+      <main className="flex-1 flex items-center justify-center px-6 py-24">
+        <div className="max-w-md w-full rounded-xl border p-8" style={{ backgroundColor: themeStyles.surfaceSecondary, borderColor: themeStyles.border }}>
+          <Lock className="w-5 h-5 opacity-60" />
+          <h1 className="mt-4 font-display text-2xl font-extrabold tracking-tight">Your page is hidden</h1>
+          <p className="mt-2 leading-relaxed opacity-70">
+            Only you can see this. Visitors get a note that the page is private. Show it again when you&apos;re ready to share it.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <VisibilityToggle username={username} primaryColor={primary} accentText={themeStyles.accentText} />
+            <Link
+              href="/dashboard/portfolio"
+              className={`${btnBase} border hover:opacity-80`}
+              style={{ borderColor: themeStyles.border, color: themeStyles.text }}
+            >
+              Edit page
+            </Link>
+          </div>
         </div>
-        
-        <div 
-          className="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full border mb-8 animate-fade-up shadow-sm"
-          style={{ backgroundColor: `${primary}1a`, borderColor: `${primary}4d` }}
-        >
-          <div className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: primary }} />
-          <span className="text-[10px] uppercase font-black tracking-[0.3em]" style={{ color: primary }}>Privacy Mode Active</span>
-        </div>
-        
-        <h1 className="text-4xl font-black mb-5 tracking-tight animate-fade-up text-white leading-tight" style={{ fontFamily: "var(--font-display)", animationDelay: "80ms" }}>
-          Your Brand is <span style={{ color: primary, textDecorationColor: `${primary}4d` }} className="italic underline underline-offset-8">Private.</span>
-        </h1>
-        
-        <p className="font-medium leading-relaxed mb-12 animate-fade-up opacity-60" style={{ animationDelay: "160ms", color: themeStyles.text }}>
-          Visitors currently see a locked screen. Make your portfolio public to start sharing your brand with the world.
-        </p>
-        
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 animate-fade-up" style={{ animationDelay: "240ms" }}>
-          <VisibilityToggle 
-            username={username} 
-            primaryColor={primary} 
-            accentText={themeStyles.accentText} 
-          />
-          <Link
-            href="/dashboard/portfolio"
-            className="h-14 px-8 rounded-2xl text-sm font-bold transition-all border flex items-center justify-center gap-2 hover:opacity-80 active:scale-95 shadow-sm whitespace-nowrap"
-            style={{ 
-              backgroundColor: themeStyles.surfaceSecondary, 
-              borderColor: themeStyles.border,
-              color: themeStyles.text 
-            }}
-          >
-            <FolderGit2 className="w-4 h-4" style={{ color: primary }} />
-            Designer
-          </Link>
-        </div>
-      </div>
+      </main>
     </div>
   );
 }
 
 function PrivateProfileView({ username, themeStyles }: { username: string, themeStyles?: any }) {
-  const styles = themeStyles || { surface: "var(--background)", text: "var(--text)", primaryHex: "#10b981" };
-  const primary = styles.primaryHex;
+  const styles = themeStyles || { surface: "var(--bg)", text: "var(--text)", primaryHex: "#10b981" };
 
   return (
-    <div 
-      className="min-h-screen flex flex-col font-sans transition-colors duration-300"
-      style={{ backgroundColor: styles.surface, color: styles.text }}
-    >
-      <main className="flex-1 flex flex-col items-center justify-center p-6 lg:p-12 relative overflow-hidden">
-        <div 
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full blur-[140px] -z-10 opacity-10" 
-          style={{ backgroundColor: primary }}
-        />
-        <div 
-          className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white to-transparent opacity-20"
-          style={{ background: `linear-gradient(to right, transparent, ${primary}, transparent)` }}
-        />
-
-        <div className="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-[2fr_3fr] gap-12 lg:gap-20 items-center">
-          <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
-            <div 
-              className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border mb-6 animate-fade-up"
-              style={{ backgroundColor: `${primary}1a`, borderColor: `${primary}33` }}
-            >
-              <ShieldCheck className="w-3.5 h-3.5" style={{ color: primary }} />
-              <span className="text-[10px] uppercase font-black tracking-[0.2em]" style={{ color: primary }}>Exclusive Territory</span>
-            </div>
-
-            <h1 className="text-5xl md:text-7xl font-black mb-6 tracking-tight animate-fade-up leading-[1.1]" style={{ fontFamily: "var(--font-display)", animationDelay: "100ms" }}>
-              Locked <span style={{ color: primary }} className="italic">Profile.</span>
-            </h1>
-
-            <p className="text-lg md:text-xl opacity-70 mb-10 max-w-xl leading-relaxed font-medium animate-fade-up" style={{ animationDelay: "200ms" }}>
-              The profile for <span className="font-bold text-lg underline decoration-white/20" style={{ textDecorationColor: `${primary}4d` }}>@{username}</span> is shielded. Join the top 1% of professionals who use ShortlistMe to automate their elite professional brand.
-            </p>
-
-            <div className="flex flex-col sm:flex-row items-center gap-4 animate-fade-up w-full sm:w-auto mb-10" style={{ animationDelay: "300ms" }}>
-              <Link
-                href="/sign-up"
-                className="h-14 px-8 text-white rounded-xl text-base font-black transition-all shadow-lg flex items-center justify-center gap-2 active:scale-[0.98] group whitespace-nowrap"
-                style={{ backgroundColor: primary, boxShadow: `0 10px 30px -10px ${primary}80` }}
-              >
-                Build Your Elite Portfolio
-                <Zap className="w-4 h-4 group-hover:scale-110 transition-transform" />
-              </Link>
-              <Link
-                href="/#features"
-                className="h-14 px-8 border rounded-xl text-base font-bold transition-all active:scale-[0.98] flex items-center justify-center whitespace-nowrap"
-                style={{ 
-                  backgroundColor: `${primary}0d`, 
-                  borderColor: styles.border,
-                  color: styles.text
-                }}
-              >
-                Learn more
-              </Link>
-            </div>
-            
-            <div className="flex items-center gap-3 text-xs font-bold opacity-40 uppercase tracking-widest animate-fade-up" style={{ animationDelay: "400ms" }}>
-              <div className="flex -space-x-2">
-                {[
-                  "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=48&h=48&fit=crop&crop=faces",
-                  "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=48&h=48&fit=crop&crop=faces",
-                  "https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=48&h=48&fit=crop&crop=faces"
-                ].map((url, i) => (
-                  <img
-                    key={i}
-                    src={url}
-                    alt="User"
-                    className="w-6 h-6 rounded-full border-2 border-background object-cover bg-background-tertiary"
-                  />
-                ))}
-              </div>
-              <span>Join 100+ professionals</span>
-            </div>
-          </div>
-
-          <div className="relative animate-fade-up w-full" style={{ animationDelay: "400ms" }}>
-            <div 
-              className="absolute -inset-4 rounded-[3rem] blur-2xl -z-10 opacity-10" 
-              style={{ backgroundColor: primary }}
-            />
-            <div className="relative z-10 p-2 bg-background border border-border/50 rounded-[2.5rem] shadow-2xl backdrop-blur-sm shadow-black/50">
-              <HeroBrowserAnimation username={username} />
-            </div>
-            <p className="mt-6 text-center text-[10px] opacity-40 font-bold tracking-widest uppercase">
-              Automate your professional storytelling.
-            </p>
-          </div>
+    <div className="min-h-screen flex flex-col" style={{ backgroundColor: styles.surface, color: styles.text }}>
+      <main className="flex-1 flex items-center justify-center px-6 py-24">
+        <div className="max-w-md w-full text-center">
+          <Lock className="w-5 h-5 mx-auto opacity-60" />
+          <h1 className="mt-4 font-display text-2xl font-extrabold tracking-tight">This page is private</h1>
+          <p className="mt-2 leading-relaxed opacity-70">
+            {username} has hidden their portfolio for now. Try again later, or ask them for a copy of their resume.
+          </p>
+          <Link href="/" className="mt-8 inline-block text-sm font-semibold underline underline-offset-4" style={{ color: styles.primaryHex }}>
+            Make your own page with ShortlistMe
+          </Link>
         </div>
       </main>
-      <PublicFooter 
-        primaryColor={primary} 
+      <PublicFooter
+        primaryColor={styles.primaryHex}
         backgroundColor={styles.surface}
         textColor={styles.text}
         borderColor={styles.border}

@@ -1,6 +1,7 @@
 import { auth, clerkClient } from "@clerk/nextjs/server";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/server/db";
+import { supabaseAdmin } from "@/server/supabase";
 
 export async function DELETE(req: NextRequest) {
   const { userId } = await auth();
@@ -9,13 +10,26 @@ export async function DELETE(req: NextRequest) {
   try {
     const client = await clerkClient();
 
-    // 1. Delete from Prisma first (to ensure we don't have orphaned records if Clerk delete fails)
+    // 1. Remove the uploaded resume files. Do this before the rows that point at them are gone,
+    // and stop if it fails so nothing is left behind in storage without a record.
+    const resumes = await prisma.resume.findMany({
+      where: { user: { clerkUserId: userId } },
+      select: { storageBucket: true, storagePath: true },
+    });
+    const byBucket = new Map<string, string[]>();
+    for (const r of resumes) byBucket.set(r.storageBucket, [...(byBucket.get(r.storageBucket) ?? []), r.storagePath]);
+    for (const [bucket, paths] of byBucket) {
+      const { error } = await supabaseAdmin.storage.from(bucket).remove(paths);
+      if (error) throw new Error(`Couldn't delete your resume files: ${error.message}`);
+    }
+
+    // 2. Delete from Prisma (to ensure we don't have orphaned records if Clerk delete fails)
     // Cascade delete on User -> Portfolio and Resume in schema.prisma should take care of children
     await prisma.user.delete({
       where: { clerkUserId: userId }
     });
 
-    // 2. Delete from Clerk
+    // 3. Delete from Clerk
     await client.users.deleteUser(userId);
 
     return NextResponse.json({ ok: true });

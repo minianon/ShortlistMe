@@ -14,7 +14,7 @@ const faqJsonLd = {
 const STEPS = [
   {
     title: "Upload your resume",
-    body: "A PDF up to 4.5 MB. ShortlistMe reads it and pulls out your roles, projects, skills, education and links.",
+    body: "A PDF or Word file up to 4.5 MB. ShortlistMe reads it and pulls out your roles, projects, skills, education and links.",
   },
   {
     title: "Get your page",
@@ -68,7 +68,7 @@ export default function HomePage() {
               Turn your resume into a portfolio site
             </h1>
             <p className="mt-6 text-lg sm:text-xl text-text-secondary leading-relaxed max-w-2xl mx-auto">
-              Upload a PDF and ShortlistMe builds a one-page site from it, with a link you can put on job applications. It&apos;s free.
+              Upload your resume and ShortlistMe builds a one-page site from it, with a link you can put on job applications. It&apos;s free.
             </p>
             <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
               <Link

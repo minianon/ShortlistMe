@@ -6,6 +6,7 @@ import { supabaseAdmin } from "@/server/supabase";
 import { chatJSON, fallbackModel } from "@/server/ai";
 import * as pdfjs from "pdfjs-dist/legacy/build/pdf.mjs";
 import { RESERVED_SLUGS } from "@/lib/site";
+import { extractTextAndLinksFromDocx } from "@/server/docx";
 
 // Extract text and hyperlinks from a PDF buffer
 async function extractTextAndLinksFromPDF(buffer: Buffer): Promise<string> {
@@ -148,11 +149,13 @@ export async function POST() {
       const arrayBuffer = await fileData.arrayBuffer();
       const buffer = Buffer.from(arrayBuffer);
 
-      if (resume.mimeType === "application/pdf" || resume.originalFilename?.endsWith(".pdf")) {
+      const name = resume.originalFilename?.toLowerCase() ?? "";
+      if (resume.mimeType === "application/pdf" || name.endsWith(".pdf")) {
         resumeText = await extractTextAndLinksFromPDF(buffer);
+      } else if (name.endsWith(".docx")) {
+        resumeText = extractTextAndLinksFromDocx(buffer);
       } else {
-        // For DOCX/DOC — extract raw text (good enough for LLM parsing)
-        resumeText = buffer.toString("utf-8").replace(/[^\x20-\x7E\n\r\t]/g, " ").trim();
+        return NextResponse.json({ error: "Upload your resume as a PDF or a Word .docx file." }, { status: 400 });
       }
     } catch (err: any) {
       console.error("PDF Parsing Error:", err);

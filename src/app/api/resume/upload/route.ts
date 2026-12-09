@@ -25,6 +25,14 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Missing file" }, { status: 400 });
     }
 
+    const lowerName = file.name.toLowerCase();
+    if (!lowerName.endsWith(".pdf") && !lowerName.endsWith(".docx")) {
+      return NextResponse.json(
+        { error: lowerName.endsWith(".doc") ? "That's an old Word file. Save it as .docx or PDF and upload it again." : "Upload your resume as a PDF or a Word .docx file." },
+        { status: 400 },
+      );
+    }
+
     if (file.size > 4.5 * 1024 * 1024) {
       return NextResponse.json({ error: "File too large (max 4.5MB). Please compress it." }, { status: 400 });
     }

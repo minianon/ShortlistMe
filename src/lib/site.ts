@@ -11,13 +11,13 @@ export const SITE_NAME = "ShortlistMe";
 export const RESERVED_SLUGS = new Set(["blog", "dashboard", "sign-in", "sign-up", "api"]);
 export const SITE_TAGLINE = "AI Portfolio Generator";
 export const SITE_DESCRIPTION =
-  "ShortlistMe turns your resume into a live portfolio website in seconds. Upload a PDF resume, AI extracts your experience, projects and skills, and you get a shareable link with themes, a live editor and visitor analytics. No coding or design skills needed.";
+  "ShortlistMe turns your resume into a live portfolio website in seconds. Upload your resume as a PDF or Word file, AI extracts your experience, projects and skills, and you get a shareable link with themes, a live editor and visitor analytics. No coding or design skills needed.";
 
 /** The FAQ shown on the home page, also published as FAQPage structured data. */
 export const FAQS = [
   {
     q: "How does it build my portfolio?",
-    a: "It reads the text and links in your PDF and sends the text to an AI model, which picks out your name, roles, projects, skills, education and links. Those fill a one-page layout. Every portfolio uses the same layout, and you choose the theme.",
+    a: "It reads the text and links in your file and sends the text to an AI model, which picks out your name, roles, projects, skills, education and links. Those fill a one-page layout. Every portfolio uses the same layout, and you choose the theme.",
   },
   {
     q: "Can I change what it wrote?",
@@ -25,7 +25,7 @@ export const FAQS = [
   },
   {
     q: "What file should I upload?",
-    a: "A PDF, up to 4.5 MB. If your resume is a Word file, save it as a PDF first.",
+    a: "A PDF or a Word .docx file, up to 4.5 MB. If you have an older .doc file, save it as .docx or PDF first.",
   },
   {
     q: "Who can see my resume?",
