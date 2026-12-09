@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/server/db";
+import { wantsNotifications } from "@/lib/analytics";
 
 export async function POST(req: NextRequest) {
   try {
@@ -23,7 +24,7 @@ export async function POST(req: NextRequest) {
     });
 
     // Smart Engagement Notification: "Deep Dive" alert at 2 minutes
-    if (durationSeconds >= 120) {
+    if (durationSeconds >= 120 && await wantsNotifications(visit.portfolio.user.clerkUserId)) {
       // Check if we've already sent a deep dive alert for this specific visit
       const alertType = `engagement:deepdive:${visitId}`;
       const existingAlert = await prisma.notification.findFirst({

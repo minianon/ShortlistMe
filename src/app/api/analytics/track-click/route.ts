@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/server/db";
+import { wantsNotifications } from "@/lib/analytics";
 
 // linkType is like "linkedin_hero" or "email_cta"; the part before "_" names the link.
 const LINK_NAMES: Record<string, string> = { linkedin: "LinkedIn", github: "GitHub", twitter: "X", email: "email", project: "project" };
@@ -23,7 +24,7 @@ export async function POST(req: NextRequest) {
       include: { user: true }
     });
 
-    if (portfolio?.user) {
+    if (portfolio?.user && await wantsNotifications(portfolio.user.clerkUserId)) {
       const message = linkName 
         ? `Someone clicked your project "${linkName}".`
         : `Someone clicked your ${LINK_NAMES[linkType.split("_")[0]] ?? linkType.split("_")[0]} link.`;

@@ -311,12 +311,12 @@ export default function DashboardHome() {
                   onClick={() => fileInputRef.current?.click()}
                   className="mt-4 inline-flex items-center gap-2 px-4 h-10 rounded-lg bg-primary hover:bg-primary-dark text-white text-sm font-semibold transition-colors"
                 >
-                  <UploadCloud className="w-4 h-4" /> Choose a PDF
+                  <UploadCloud className="w-4 h-4" /> Choose a file
                 </button>
-                <p className="mt-2 text-xs text-text-muted">PDF only, up to 4.5 MB.</p>
+                <p className="mt-2 text-xs text-text-muted">PDF or Word (.docx), up to 4.5 MB.</p>
               </>
             )}
-            <input ref={fileInputRef} type="file" className="hidden" onChange={onFileChange} accept=".pdf,application/pdf" />
+            <input ref={fileInputRef} type="file" className="hidden" onChange={onFileChange} accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
           </section>
 
           {/* Checklist */}

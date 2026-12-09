@@ -3,6 +3,13 @@ import { headers } from "next/headers";
 import { createHash } from "crypto";
 import { clerkClient } from "@clerk/nextjs/server";
 
+/** The owner's "Activity on your page" switch in settings. On unless they turned it off. */
+export async function wantsNotifications(clerkUserId: string) {
+  const client = await clerkClient();
+  const user = await client.users.getUser(clerkUserId);
+  return user.unsafeMetadata?.notifPortfolio !== false;
+}
+
 /**
  * Records a visit to a portfolio anonymously.
  * Uses a hashed IP + UserAgent to allow for unique visitor counts
@@ -58,13 +65,7 @@ export async function recordVisit(portfolioId: string) {
 
     if (portfolio?.user) {
       try {
-        const client = await clerkClient();
-        const clerkUser = await client.users.getUser(portfolio.user.clerkUserId);
-        
-        // Default to true. Only block if explicitly set to false in settings.
-        const notifPortfolio = clerkUser?.unsafeMetadata?.notifPortfolio !== false;
-        
-        if (notifPortfolio) {
+        if (await wantsNotifications(portfolio.user.clerkUserId)) {
           // Check for "Returning Visitor" (if this hash has visited before in the last 30 days)
           const isReturning = await prisma.analyticsVisit.findFirst({
             where: {

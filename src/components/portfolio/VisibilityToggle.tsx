@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Globe, Loader2, Check } from "lucide-react";
+import { Loader2, Check } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useToast } from "@/components/ToastContext";
 
@@ -31,7 +31,7 @@ export default function VisibilityToggle({
       if (!res.ok) throw new Error("Failed to update");
       
       setSuccess(true);
-      showToast("Your portfolio is now public and live!", "success");
+      showToast("Your page is visible again.", "success");
       
       // Wait a moment so the user sees the success state before refreshing
       setTimeout(() => {
@@ -39,7 +39,7 @@ export default function VisibilityToggle({
       }, 1500);
     } catch (e) {
       console.error(e);
-      showToast("Failed to update visibility. Please try again.", "error");
+      showToast("Couldn't change that. Try again.", "error");
       setLoading(false);
     }
   };
@@ -48,23 +48,12 @@ export default function VisibilityToggle({
     <button
       onClick={handleMakePublic}
       disabled={loading || success}
-      className="h-14 px-8 rounded-2xl text-sm font-black transition-all flex items-center justify-center gap-2 active:scale-[0.98] group relative overflow-hidden whitespace-nowrap"
-      style={{ 
-        backgroundColor: success ? "#10b981" : primaryColor,
-        color: accentText,
-        boxShadow: `0 10px 30px -10px ${success ? "#10b981" : primaryColor}80`
-      }}
+      className="h-10 px-5 inline-flex items-center justify-center gap-2 rounded-lg text-sm font-semibold transition-opacity hover:opacity-90 disabled:opacity-70 whitespace-nowrap"
+      style={{ backgroundColor: primaryColor, color: accentText }}
     >
-      <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity" />
-      
-      {loading ? (
-        <Loader2 className="w-5 h-5 animate-spin" style={{ color: accentText }} />
-      ) : success ? (
-        <Check className="w-5 h-5" style={{ color: accentText }} />
-      ) : (
-        <Globe className="w-5 h-5" style={{ color: accentText }} />
-      )}
-      {success ? "Success!" : "Make it Public"}
+      {loading && <Loader2 className="w-4 h-4 animate-spin" />}
+      {success && <Check className="w-4 h-4" />}
+      {success ? "Done" : "Show my page"}
     </button>
   );
 }

@@ -94,7 +94,13 @@ function SettingsContent() {
   };
 
   useEffect(() => {
-    fetchPortfolio().finally(() => setSlugLoading(false));
+    fetchPortfolio()
+      .then(() => {
+        // Arriving from an unclaimed address page: suggest that address
+        const claim = searchParams.get("claim");
+        if (claim) setPortfolioSlug(claim.toLowerCase().replace(/[^a-z0-9-]/g, ""));
+      })
+      .finally(() => setSlugLoading(false));
   }, [searchParams]);
 
   useEffect(() => {
@@ -356,10 +362,10 @@ function SettingsContent() {
         {activeTab === "Notifications" && (
           <section className={`${card} p-6 flex items-center justify-between gap-6`}>
             <div>
-              <h2 className="font-semibold text-text">Visits to your page</h2>
-              <p className="mt-1 text-sm text-text-secondary">Show a notification under the bell when someone opens your page.</p>
+              <h2 className="font-semibold text-text">Activity on your page</h2>
+              <p className="mt-1 text-sm text-text-secondary">Show a notification under the bell when someone opens your page, clicks a link on it, or stays longer than two minutes.</p>
             </div>
-            <Toggle label="Visits to your page" enabled={notifPortfolio} onChange={() => handleToggle("notifPortfolio", notifPortfolio, setNotifPortfolio)} />
+            <Toggle label="Activity on your page" enabled={notifPortfolio} onChange={() => handleToggle("notifPortfolio", notifPortfolio, setNotifPortfolio)} />
           </section>
         )}
 
@@ -386,7 +392,7 @@ function SettingsContent() {
             <div className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="max-w-md">
                 <h2 className="font-semibold text-text">Delete account</h2>
-                <p className="mt-1 text-sm text-text-secondary">Deletes your account, your page and its analytics. This can&apos;t be undone.</p>
+                <p className="mt-1 text-sm text-text-secondary">Deletes your account, your page, its analytics and the resumes you uploaded. This can&apos;t be undone.</p>
               </div>
               {confirmDelete ? (
                 <div className="flex items-center gap-2 flex-shrink-0">
